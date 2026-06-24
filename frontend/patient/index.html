@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClinicQ — Patient waiting room</title>
+  <link rel="stylesheet" href="patient.css">
+</head>
+<body>
+  <div class="mobile-container">
+    
+    <!-- Header -->
+    <header>
+      <div class="logo-block">
+        <h1 id="lbl-logo">ClinicQ 🏥</h1>
+        <p id="lbl-tagline">Live Digital Queue System</p>
+      </div>
+      <button class="lang-btn" id="lang-toggle-btn">த</button>
+    </header>
+
+    <!-- Alert Banner Box -->
+    <div class="alert-banner" id="alert-banner-box">
+      <!-- Alerts populate dynamically here -->
+    </div>
+
+    <!-- Active Serving Hero Card -->
+    <div class="card serving-hero-card">
+      <div class="serving-badge" id="lbl-now-serving">NOW SERVING</div>
+      <div class="serving-number" id="serving-token-number">#--</div>
+      <div class="serving-name" id="serving-patient-name">Loading...</div>
+    </div>
+
+    <!-- Token Tracker Input Card -->
+    <div class="card">
+      <h2 id="lbl-tracker-header">Track Your Token</h2>
+      <div class="tracker-input-row">
+        <input type="number" id="token-input" placeholder="Enter your token number (e.g. 42)">
+        <button class="btn-track" id="btn-track-token">Track</button>
+      </div>
+    </div>
+
+    <!-- Tracking Stats info Cards (Visible when tracking) -->
+    <div class="track-info-layout" id="tracking-info-layout" style="display: none;">
+      <div class="info-card">
+        <div class="info-card-value" id="track-pos-val">-</div>
+        <div class="info-card-label" id="lbl-your-position">Your Queue Position</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-value" id="track-wait-val">-</div>
+        <div class="info-card-label" id="lbl-eta">Estimated Waiting Time</div>
+        <span class="data-source-lbl" id="lbl-eta-basis">-</span>
+      </div>
+    </div>
+
+    <!-- Notification Status Badge -->
+    <div class="notif-badge-container" id="notif-status-container" style="display: none; flex-direction: column; gap: 6px; align-items: center;">
+      <div class="notif-badge" id="notif-status-badge">
+        📱 <span id="lbl-notif-confirm">SMS notification sent to your number</span>
+      </div>
+      <div class="notif-badge" id="whatsapp-badge" style="display: none; background: rgba(37, 211, 102, 0.1); border-color: rgba(37, 211, 102, 0.3); color: #22c55e;">
+        💬 <span id="lbl-whatsapp-confirm">WhatsApp notification sent to your number</span>
+      </div>
+    </div>
+
+    <!-- Queue Progress Bar Card -->
+    <div class="card">
+      <div class="progress-container">
+        <div class="progress-header">
+          <span id="lbl-progress">Clinic Progress</span>
+          <span id="progress-text-value">0 of 0 served</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upcoming List Card -->
+    <div class="card">
+      <h2 id="lbl-upcoming">Upcoming Tokens</h2>
+      <div class="upcoming-list" id="upcoming-tokens-list">
+        <!-- Render next 5 tokens -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Load Socket.io client -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Load Patient controller module -->
+  <script type="module" src="patient.js"></script>
+</body>
+</html>

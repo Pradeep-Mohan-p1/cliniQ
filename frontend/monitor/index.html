@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClinicQ — Waiting Room Monitor</title>
+  <link rel="stylesheet" href="monitor.css">
+</head>
+<body>
+  <!-- Browser Voice Synthesis Support & User Interaction Consent Banner -->
+  <div id="audio-consent-overlay" class="audio-consent-overlay">
+    <div class="consent-box">
+      <div class="consent-icon">🔊</div>
+      <h2>Enable Audio Announcements</h2>
+      <p>Please click anywhere on this screen to activate the voice notifications and chimes for patient tokens.</p>
+      <button class="consent-btn" id="btn-enable-audio">Activate Screen Audio</button>
+    </div>
+  </div>
+
+  <div class="monitor-container">
+    <!-- Monitor Header -->
+    <header class="monitor-header">
+      <div class="brand-section">
+        <h1 id="lbl-brand-logo">ClinicQ 🏥</h1>
+        <p id="lbl-brand-tagline">Waiting Room Queue Display</p>
+      </div>
+      <div class="time-section">
+        <div id="display-time" class="display-time">--:--:-- --</div>
+        <div id="display-date" class="display-date">----------, --- --, ----</div>
+      </div>
+    </header>
+
+    <!-- Main Grid Layout -->
+    <main class="monitor-grid">
+      <!-- Left Panel: Now Serving Hero Card -->
+      <section class="hero-panel">
+        <div class="panel-header">
+          <span class="pulse-indicator"></span>
+          <span id="lbl-title-serving">NOW SERVING / தற்போது அழைக்கப்படுபவர்</span>
+        </div>
+        <div class="hero-content">
+          <div class="serving-token-box" id="serving-token">#--</div>
+          <div class="serving-name-box" id="serving-name">No active token</div>
+          <div class="serving-triage-box">
+            <span class="triage-tag" id="serving-triage">Normal</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Upcoming List -->
+      <section class="queue-panel">
+        <div class="panel-header">
+          <span id="lbl-title-upcoming">UPCOMING QUEUE / அடுத்து காத்திருப்போர்</span>
+        </div>
+        <div class="upcoming-list-wrapper">
+          <div class="upcoming-header-row">
+            <span>Token</span>
+            <span>Patient Name</span>
+            <span>Priority</span>
+            <span>Est. Wait</span>
+          </div>
+          <div class="upcoming-rows-container" id="upcoming-rows">
+            <!-- Dynamically populated upcoming rows -->
+            <div class="empty-queue-msg">Queue is currently empty</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer: Bilingual Scrolling Marquee News Ticker -->
+    <footer class="monitor-footer">
+      <div class="marquee-container">
+        <div class="marquee-content">
+          <span>🏥 Welcome to ClinicQ. Please wait for your token to be called.</span>
+          <span>•</span>
+          <span>தயவுசெய்து உங்கள் டோக்கன் எண் அழைக்கப்படும் வரை காத்திருக்கவும்.</span>
+          <span>•</span>
+          <span>Please keep your previous medical records and files ready.</span>
+          <span>•</span>
+          <span>உங்கள் முந்தைய மருத்துவ ஆவணங்களை தயார் நிலையில் வைத்திருக்கவும்.</span>
+          <span>•</span>
+          <span>Wear a face mask and maintain physical distance inside the clinic.</span>
+          <span>•</span>
+          <span>முகக்கவசம் அணிந்து, சமூக இடைவெளியைப் பின்பற்றவும்.</span>
+          <span>•</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Hidden/Floating Configuration Controls (Auto-hides) -->
+  <button class="settings-trigger-btn" id="btn-toggle-settings" title="Display Controls">⚙️</button>
+  
+  <div class="controls-panel" id="controls-panel">
+    <h3>Monitor Settings</h3>
+    
+    <div class="control-group">
+      <label for="monitor-audio-mode">Audio Mode:</label>
+      <select id="monitor-audio-mode">
+        <option value="both" selected>Chime & Voice Announcements</option>
+        <option value="chime">Chime Only</option>
+        <option value="voice">Voice Announcement Only</option>
+        <option value="mute">Muted</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="monitor-voice-lang">Voice Language:</label>
+      <select id="monitor-voice-lang">
+        <option value="bilingual" selected>Bilingual (EN + TA)</option>
+        <option value="en">English Only</option>
+        <option value="ta">Tamil Only</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="monitor-volume">Volume: <span id="volume-val">80%</span></label>
+      <input type="range" id="monitor-volume" min="0" max="1" step="0.1" value="0.8">
+    </div>
+
+    <div class="control-actions">
+      <button class="control-btn" id="btn-test-chime">🔊 Test Audio</button>
+      <button class="control-btn primary-btn" id="btn-fullscreen">🖥️ Fullscreen</button>
+    </div>
+  </div>
+
+  <!-- Load Web Socket.io standard client library -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Load Monitor modular controller script -->
+  <script type="module" src="monitor.js"></script>
+</body>
+</html>
